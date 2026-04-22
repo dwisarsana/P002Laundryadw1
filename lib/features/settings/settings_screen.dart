@@ -3,11 +3,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/core/utils/responsive.dart';
-import 'package:garden_ai/widgets/nature_glass_container.dart';
-import 'package:garden_ai/widgets/atmospheric_background.dart';
-import 'package:garden_ai/src/constant.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/utils/responsive.dart';
+import 'package:laundry_ai/widgets/glass_container.dart';
+import 'package:laundry_ai/widgets/atmospheric_background.dart';
+import 'package:laundry_ai/src/constant.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:ui';
 
@@ -101,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _buildUserInfoCard() {
     return ValueListenableBuilder<bool>(
       valueListenable: premiumListenable,
-      builder: (context, isPro, _) => BotanicalGlassContainer(
+      builder: (context, isPro, _) => LaundryGlassContainer(
         padding: const EdgeInsets.all(28),
         useOrganicShape: true,
         child: Column(
@@ -124,7 +124,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _buildUserInfoCardWide() {
     return ValueListenableBuilder<bool>(
       valueListenable: premiumListenable,
-      builder: (context, isPro, _) => BotanicalGlassContainer(
+      builder: (context, isPro, _) => LaundryGlassContainer(
         padding: const EdgeInsets.all(40),
         useOrganicShape: true,
         child: Row(
@@ -153,7 +153,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _buildSettingsItem({required IconData icon, required String title, required String sub, required Color col, required VoidCallback tap}) {
     return GestureDetector(
       onTap: () { HapticFeedback.lightImpact(); tap(); },
-      child: BotanicalGlassContainer(
+      child: LaundryGlassContainer(
         padding: const EdgeInsets.all(20),
         child: Row(
           children: [
@@ -180,7 +180,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       children: [
         _buildSectionTitle("DEVELOPER LAB"),
         const SizedBox(height: 12),
-        BotanicalGlassContainer(
+        LaundryGlassContainer(
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
@@ -198,14 +198,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildGlassIconButton(IconData icon, VoidCallback tap) {
-    return GestureDetector(onTap: tap, child: BotanicalGlassContainer(padding: EdgeInsets.zero, width: 50, height: 50, borderRadius: BorderRadius.circular(25), child: Center(child: Icon(icon, size: 18, color: Colors.white))));
+    return GestureDetector(onTap: tap, child: LaundryGlassContainer(padding: EdgeInsets.zero, width: 50, height: 50, borderRadius: BorderRadius.circular(25), child: Center(child: Icon(icon, size: 18, color: Colors.white))));
   }
 
   Widget _buildFooter() {
     return Center(
       child: Column(
         children: [
-          Text("GARDEN AI v1.2.9", style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Colors.white10)),
+          Text("LAUNDRY AI v1.2.9", style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Colors.white10)),
           const SizedBox(height: 8),
           Text("Constructed by Artisan Engineers", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 10, fontStyle: FontStyle.italic)),
         ],

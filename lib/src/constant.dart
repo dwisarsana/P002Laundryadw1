@@ -1,5 +1,5 @@
 // lib/src/constant.dart
-// RevenueCat + helper premium for Garden AI (iOS + Android ready)
+// RevenueCat + helper premium for Laundry AI (iOS + Android ready)
 
 import 'dart:async';
 import 'dart:io';
@@ -10,7 +10,7 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
 import 'credits_vault.dart';
 import 'mypaywall.dart';
 
@@ -20,12 +20,12 @@ const amazonApiKey = 'amazon_api_key'; // Android (Amazon)
 const appleApiKey = 'appl_SsIjuhJCVVgEdMwVGdcyzgRpoie'; // iOS
 
 const appId =
-    'appkit7119798'; // Garden AI identifier (Keep same unless specific one provided)
+    'appkit7119798'; // Laundry AI identifier (Keep same unless specific one provided)
 
-const entitlementKey = 'garden'; // Generic entitlement key
+const entitlementKey = 'laundry'; // Generic entitlement key
 const int kPremiumDailyLimit = 10;
 
-const tokenPack5Id = 'ai.garden.token5';
+const tokenPack5Id = 'ai.laundry.token5';
 const String kToken5ProductId = tokenPack5Id;
 
 const String kPrivacyPolicyUrl = 'https://appsbylily.com/privacy.html';
@@ -41,7 +41,7 @@ ValueListenable<int> get tokenBalanceListenable => _tokenBalance;
 StreamSubscription<int>? _tokenSubscription;
 
 // =================== TOTAL GENERATION COUNT ===================
-const String _kTotalGenerationKey = 'garden_ai_total_generations';
+const String _kTotalGenerationKey = 'laundry_ai_total_generations';
 
 Future<int> getTotalGenerationCount() async {
   final prefs = await SharedPreferences.getInstance();
@@ -55,7 +55,7 @@ Future<void> incrementTotalGenerationCount() async {
 }
 
 // =================== DEVELOPER MODE (Debug Only) ===================
-const String _kDevModeKey = 'garden_developer_mode_enabled';
+const String _kDevModeKey = 'laundry_developer_mode_enabled';
 bool _devModeEnabled = false;
 
 /// Check if developer mode is enabled (bypasses premium checks for testing)
@@ -124,7 +124,7 @@ Future<void> debugSetFreeUser() async {
 bool _paywallShowing = false;
 const _justPurchasedKey = 'just_purchased_ms';
 const _suppressMinutesAfterPurchase = 10;
-const _kPremiumDailyKeyPrefix = 'garden_ai_premium_daily_';
+const _kPremiumDailyKeyPrefix = 'laundry_ai_premium_daily_';
 
 // =================== INIT ===================
 Future<void> initRevenueCat() async {
@@ -200,11 +200,11 @@ Future<bool> presentPaywallGuarded(
   _paywallShowing = true;
 
   try {
-    debugPrint('🟢 Opening Garden AI paywall (forceLoading: $forceLoading)...');
+    debugPrint('🟢 Opening Laundry AI paywall (forceLoading: $forceLoading)...');
     await Navigator.of(context).push(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => GardenAIPaywall(forceLoading: forceLoading),
+        builder: (_) => LaundryAIPaywall(forceLoading: forceLoading),
       ),
     );
 

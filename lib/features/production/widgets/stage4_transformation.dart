@@ -4,10 +4,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/replicate_nano_banana_service_multi.dart';
-import 'package:garden_ai/src/constant.dart';
-import 'package:garden_ai/widgets/atmospheric_background.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/replicate_nano_banana_service_multi.dart';
+import 'package:laundry_ai/src/constant.dart';
+import 'package:laundry_ai/widgets/atmospheric_background.dart';
 
 class Stage4Transformation extends StatefulWidget {
   final File originalImage;

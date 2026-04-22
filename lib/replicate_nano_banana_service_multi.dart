@@ -66,7 +66,7 @@ class GenerationConfig {
   );
 
   /// Preset: Balanced - preserves layout but allows material changes.
-  /// Default for garden redesign.
+  /// Default for laundry redesign.
   factory GenerationConfig.balanced() => const GenerationConfig(
     structureStrength: 0.92,
     imageStrength: 0.85,
@@ -112,47 +112,47 @@ class ReplicateNanoBananaService {
   final _client = http.Client();
   final SafePromptFilter _filter;
 
-  /// Builds an optimized prompt for garden image-to-image generation.
-  static String buildGardenPrompt({required Map<String, dynamic> config}) {
+  /// Builds an optimized prompt for laundry image-to-image generation.
+  static String buildLaundryPrompt({required Map<String, dynamic> config}) {
     final parts = <String>[];
 
     // ── Structure Preservation Prefix ──
     parts.add(
-      'Highly detailed professional interior photography of a renovated garden. '
+      'Highly detailed professional interior photography of a renovated laundry. '
       'Preserve the exact same room dimensions, camera angle, and perspective from the original photo.',
     );
 
     // ── Style ──
-    final style = config['garden_style'] as String? ?? 'Modern';
+    final style = config['laundry_style'] as String? ?? 'Modern';
     parts.add('Apply a premium $style design aesthetic.');
 
     // ── Wall Finish ──
-    final wall = config['wall_material'] as String?;
+    final wall = config['cabinet_style'] as String?;
     if (wall != null && wall.isNotEmpty) {
-      parts.add('Transform walls with high-quality $wall finish.');
+      parts.add('Install high-quality $wall cabinets.');
     }
 
     // ── Vanity ──
-    final vanity = config['vanity_style'] as String?;
+    final vanity = config['appliance_finish'] as String?;
     if (vanity != null && vanity.isNotEmpty) {
       parts.add(
-        'Replace the sink area with a luxury $vanity vanity, '
+        'Install modern $vanity appliances, '
         'keeping it in the same relative position.',
       );
     }
 
     // ── Fixture Finish ──
-    final fixture = config['fixture_finish'] as String?;
+    final fixture = config['backsplash_style'] as String?;
     if (fixture != null && fixture.isNotEmpty) {
       parts.add(
-        'All faucets, shower heads, and hardware must have a consistent $fixture finish.',
+        'Feature a beautiful $fixture backsplash.',
       );
     }
 
     // ── Mirror ──
-    final mirror = config['mirror_type'] as String?;
+    final mirror = config['lighting_style'] as String?;
     if (mirror != null && mirror.isNotEmpty) {
-      parts.add('Install a $mirror mirror above the vanity area.');
+      parts.add('Include $mirror for optimal visibility.');
     }
 
     // ── Flooring ──
@@ -183,7 +183,7 @@ class ReplicateNanoBananaService {
     // ── Quality & Consistency Suffix ──
     parts.add(
       'Clean architectural photography, cinematic lighting, realistic textures, '
-      '8K resolution, masterpiece quality, no distortions, no furniture outside of garden items.',
+      '8K resolution, masterpiece quality, no distortions, no furniture outside of laundry items.',
     );
 
     return parts.join(' ');
@@ -241,9 +241,9 @@ class ReplicateNanoBananaService {
     return 'data:image/jpeg;base64,$b64';
   }
 
-  /// Generates a garden redesign image using image-to-image transformation.
+  /// Generates a laundry redesign image using image-to-image transformation.
   ///
-  /// [images] - Source garden photo(s) as byte arrays.
+  /// [images] - Source laundry photo(s) as byte arrays.
   /// [prompt] - Text description of desired changes.
   /// [config] - Generation parameters controlling similarity to original.
   Future<String?> generateMultiBytes({

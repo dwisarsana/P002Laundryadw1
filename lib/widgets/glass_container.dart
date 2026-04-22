@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Glass Shape Vocabulary
@@ -17,7 +17,7 @@ enum GlassShapeType {
   /// Organic leaf silhouette — pointed crown, tapered base
   leaf,
 
-  /// Garden arch window — flat base, graceful Moorish pointed arch
+  /// Laundry arch window — flat base, graceful Moorish pointed arch
   arch,
 
   /// Soft four-point petal / badge shape
@@ -28,10 +28,10 @@ enum GlassShapeType {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BotanicalGlassContainer — signature glassmorphism widget
+// LaundryGlassContainer — signature glassmorphism widget
 // ─────────────────────────────────────────────────────────────────────────────
 
-class BotanicalGlassContainer extends StatelessWidget {
+class LaundryGlassContainer extends StatelessWidget {
   final Widget child;
   final double? width;
   final double? height;
@@ -52,7 +52,7 @@ class BotanicalGlassContainer extends StatelessWidget {
   /// Blur intensity — higher values are more frosted
   final double blurSigma;
 
-  const BotanicalGlassContainer({
+  const LaundryGlassContainer({
     super.key,
     required this.child,
     this.width,
@@ -279,7 +279,7 @@ class _GradientBorderPainter extends CustomPainter {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Shape Clippers — the Garden AI shape vocabulary
+// Shape Clippers — the Laundry AI shape vocabulary
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Original asymmetric organic corners — larger top-right, smaller bottom-left
@@ -334,7 +334,7 @@ class _LeafClipper extends CustomClipper<Path> {
   bool shouldReclip(CustomClipper<Path> old) => false;
 }
 
-/// Garden arch window — flat squared base, graceful pointed Moorish arch crown
+/// Laundry arch window — flat squared base, graceful pointed Moorish arch crown
 class _ArchClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
@@ -490,8 +490,8 @@ class _GlassSheenState extends State<_GlassSheen>
 // Backward-Compatibility Aliases
 // ─────────────────────────────────────────────────────────────────────────────
 
-typedef AquaGlassContainer = BotanicalGlassContainer;
-typedef ZenGlassContainer = BotanicalGlassContainer;
-typedef CyberGlassContainer = BotanicalGlassContainer;
-typedef FrostedTileContainer = BotanicalGlassContainer;
-typedef VelvetGlassContainer = BotanicalGlassContainer;
+typedef AquaGlassContainer = LaundryGlassContainer;
+typedef ZenGlassContainer = LaundryGlassContainer;
+typedef CyberGlassContainer = LaundryGlassContainer;
+typedef FrostedTileContainer = LaundryGlassContainer;
+typedef VelvetGlassContainer = LaundryGlassContainer;

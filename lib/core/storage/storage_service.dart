@@ -12,7 +12,7 @@ class StorageService {
     _prefs = await SharedPreferences.getInstance();
   }
 
-  static const String keySelectedGardenStyle = 'selected_garden_style';
+  static const String keySelectedLaundryStyle = 'selected_laundry_style';
   static const String keySelectedDecorType = 'selected_decor_type';
   static const String keySelectedHardscapeMaterial = 'selected_hardscape_material';
   static const String keyLightingMode = 'lighting_mode';
@@ -21,7 +21,7 @@ class StorageService {
   static const String keySelectedFlooringMaterial = keySelectedHardscapeMaterial;
   static const String keySelectedTileMaterial = keySelectedHardscapeMaterial;
   static const String keyWaterClarity = keyNaturalLight;
-  static const String keyHistory = 'garden_design_history';
+  static const String keyHistory = 'laundry_design_history';
   static const String keyThemeMode = 'app_theme_mode';
 
 

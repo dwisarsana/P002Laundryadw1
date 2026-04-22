@@ -3,15 +3,15 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/mock/mock_garden_styles.dart';
-import 'package:garden_ai/mock/mock_decor_types.dart';
-import 'package:garden_ai/widgets/bloom_animated_button.dart';
-import 'package:garden_ai/widgets/nature_glass_container.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/mock/mock_laundry_styles.dart';
+import 'package:laundry_ai/mock/mock_decor_types.dart';
+import 'package:laundry_ai/widgets/bloom_animated_button.dart';
+import 'package:laundry_ai/widgets/glass_container.dart';
 
 class Stage3Customization extends StatefulWidget {
   final List<DecorType> waterTypes;
-  final GardenStyle? selectedStyle;
+  final LaundryStyle? selectedStyle;
   final File? originalImage;
   final Function(DecorType, String, String, double, String) onGenerate;
 
@@ -29,13 +29,13 @@ class Stage3Customization extends StatefulWidget {
 
 class _Stage3CustomizationState extends State<Stage3Customization>
     with TickerProviderStateMixin {
-  String _selectedHardscape = 'Gravel Path';
-  String _selectedWaterFeature = 'Classic Fountain';
-  String _selectedPlanting = 'Tropical Palms';
-  String _selectedFurniture = 'Modern Lounge';
-  String _selectedLighting = 'Golden Hour';
+  String _selectedCabinet = 'Shaker Style';
+  String _selectedAppliance = 'Stainless Steel';
+  String _selectedFlooring = 'Ceramic Tile';
+  String _selectedBacksplash = 'Subway Tile';
+  String _selectedLighting = 'Task Lighting';
   double _naturalLight = 0.85;
-  final Set<String> _selectedDetails = {'Garden Lighting'};
+  final Set<String> _selectedDetails = {'Folding Station'};
   bool _showSummary = false;
   late DecorType _selectedWater;
   bool _userEditedPrompt = false;
@@ -44,62 +44,54 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   late AnimationController _waterWaveController;
   late TextEditingController _promptController;
 
-  final List<TileOption> _hardscapes = [
-    const TileOption('Gravel Path', Color(0xFFD1D5DB), Icons.scatter_plot),
-    const TileOption('Natural Stone', Color(0xFF94A3B8), Icons.grid_on),
-    const TileOption('Wooden Deck', Color(0xFF8B5A2B), Icons.view_day),
-    const TileOption(
-      'Slate Tiles',
-      Color(0xFF475569),
-      Icons.calendar_view_month,
-    ),
-    const TileOption('Artificial Turf', Color(0xFF22C55E), Icons.grass),
+  final List<TileOption> _cabinets = [
+    const TileOption('Shaker Style', Color(0xFFD1D5DB), Icons.kitchen),
+    const TileOption('Flat Panel', Color(0xFF94A3B8), Icons.check_box_outline_blank),
+    const TileOption('Louvered', Color(0xFF8B5A2B), Icons.view_headline),
+    const TileOption('Beadboard', Color(0xFF475569), Icons.view_stream),
+    const TileOption('Glass Front', Color(0xFF22C55E), Icons.window),
   ];
 
-  final List<TileOption> _waterFeatures = [
-    const TileOption('Classic Fountain', Color(0xFF64748B), Icons.water_drop),
-    const TileOption('Koi Pond', Color(0xFF0F172A), Icons.waves),
-    const TileOption('Modern Waterfall', Color(0xFFD4E8F0), Icons.water),
-    const TileOption('Bird Bath', Color(0xFFCBD5E1), Icons.flutter_dash),
-    const TileOption('None', Color(0xFFF1F5F9), Icons.close_rounded),
+  final List<TileOption> _appliances = [
+    const TileOption('Stainless Steel', Color(0xFF64748B), Icons.local_laundry_service),
+    const TileOption('Matte Black', Color(0xFF0F172A), Icons.local_laundry_service),
+    const TileOption('White Enamel', Color(0xFFD4E8F0), Icons.local_laundry_service),
+    const TileOption('Panel Ready', Color(0xFFCBD5E1), Icons.local_laundry_service),
+    const TileOption('Slate Finish', Color(0xFFF1F5F9), Icons.local_laundry_service),
   ];
 
-  final List<TileOption> _plantings = [
-    const TileOption('Tropical Palms', Color(0xFF15803D), Icons.eco),
-    const TileOption('English Roses', Color(0xFFBE123C), Icons.filter_vintage),
-    const TileOption('Desert Cacti', Color(0xFFB45309), Icons.wb_sunny),
-    const TileOption('Bamboo Grove', Color(0xFF4D7C0F), Icons.park),
-    const TileOption(
-      'Wildflower Meadow',
-      Color(0xFF7E22CE),
-      Icons.local_florist,
-    ),
+  final List<TileOption> _floorings = [
+    const TileOption('Ceramic Tile', Color(0xFF15803D), Icons.grid_on),
+    const TileOption('Hardwood', Color(0xFFBE123C), Icons.horizontal_split),
+    const TileOption('Luxury Vinyl', Color(0xFFB45309), Icons.layers),
+    const TileOption('Concrete', Color(0xFF4D7C0F), Icons.texture),
+    const TileOption('Terrazzo', Color(0xFF7E22CE), Icons.scatter_plot),
   ];
 
-  final List<_ShapeOption> _furnitures = [
-    const _ShapeOption('Modern Lounge', Icons.deck, 'Sleek outdoor seating'),
-    const _ShapeOption('Rustic Bench', Icons.chair, 'Classic wooden feel'),
-    const _ShapeOption('Dining Set', Icons.table_restaurant, 'Outdoor meals'),
-    const _ShapeOption('Hammock', Icons.bed, 'Lazy relaxation'),
+  final List<_ShapeOption> _backsplashes = [
+    const _ShapeOption('Subway Tile', Icons.grid_goldenratio, 'Classic layout'),
+    const _ShapeOption('Hexagon', Icons.hexagon, 'Modern geometry'),
+    const _ShapeOption('Herringbone', Icons.polyline, 'Elegant pattern'),
+    const _ShapeOption('Shiplap', Icons.table_rows, 'Rustic charm'),
   ];
 
   final List<LightingOption> _lighting = [
-    const LightingOption('Morning Sun', Color(0xFFFEF3C7), Icons.wb_sunny),
-    const LightingOption('Golden Hour', Color(0xFFFDE68A), Icons.wb_twilight),
-    const LightingOption('Twilight', Color(0xFFE0E7FF), Icons.nights_stay),
-    const LightingOption('Overcast', Color(0xFFF3F4F6), Icons.cloud),
+    const LightingOption('Task Lighting', Color(0xFFFEF3C7), Icons.light_mode),
+    const LightingOption('Under Cabinet', Color(0xFFFDE68A), Icons.highlight),
+    const LightingOption('Pendant Lights', Color(0xFFE0E7FF), Icons.tungsten),
+    const LightingOption('Recessed', Color(0xFFF3F4F6), Icons.flare),
   ];
 
   final List<_AccessoryOption> _details = [
     const _AccessoryOption(
-      'Garden Lighting',
+      'Folding Station',
       Icons.lightbulb,
       Color(0xFFFBBF24),
     ),
-    const _AccessoryOption('Fire Pit', Icons.fireplace, Color(0xFFEF4444)),
-    const _AccessoryOption('Statue', Icons.person, Color(0xFF94A3B8)),
-    const _AccessoryOption('Pergola', Icons.roofing, Color(0xFF8B5CF6)),
-    const _AccessoryOption('Bird House', Icons.home, Color(0xFFF59E0B)),
+    const _AccessoryOption('Drying Rack', Icons.dehaze, Color(0xFFEF4444)),
+    const _AccessoryOption('Ironing Board', Icons.iron, Color(0xFF94A3B8)),
+    const _AccessoryOption('Sink Basin', Icons.wash, Color(0xFF8B5CF6)),
+    const _AccessoryOption('Open Shelving', Icons.shelves, Color(0xFFF59E0B)),
   ];
 
   @override
@@ -123,16 +115,16 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   String _generatePromptText() {
     final styleStr = widget.selectedStyle?.name ?? "Modern";
     final detailsStr = _selectedDetails.isEmpty
-        ? "high-end garden elements"
+        ? "high-end laundry elements"
         : _selectedDetails.join(", ");
 
-    return "A premium $styleStr landscape design. "
-        "Hardscape: $_selectedHardscape. "
-        "Water Feature: $_selectedWaterFeature. "
-        "Planting: $_selectedPlanting. "
-        "Outdoor Furniture: $_selectedFurniture. "
+    return "A premium $styleStr laundry room design. "
+        "Cabinets: $_selectedCabinet. "
+        "Appliances: $_selectedAppliance. "
+        "Flooring: $_selectedFlooring. "
+        "Backsplash: $_selectedBacksplash. "
         "The palette is inspired by ${_selectedWater.name} with ${(_naturalLight * 100).toInt()}% natural sunlight. "
-        "Featuring $detailsStr. Ultra-realistic, 8k resolution, cinematic landscape photography.";
+        "Featuring $detailsStr. Ultra-realistic, 8k resolution, cinematic interior photography.";
   }
 
   void _updatePrompt() {
@@ -150,7 +142,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   }
 
   Widget _buildPromptInput() {
-    return BotanicalGlassContainer(
+    return LaundryGlassContainer(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,7 +188,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
               height: 1.5,
             ),
             decoration: InputDecoration(
-              hintText: "Describe your dream garden...",
+              hintText: "Describe your dream laundry...",
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.2)),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.3),
@@ -385,7 +377,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
             const Positioned(
               bottom: 40,
               child: Text(
-                "Your Original Garden",
+                "Your Original Laundry",
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -588,20 +580,20 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         _buildSection(
           icon: Icons.layers_rounded,
           title: "Hardscape",
-          subtitle: _selectedHardscape,
+          subtitle: _selectedCabinet,
           child: SizedBox(
             height: 100,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              itemCount: _hardscapes.length,
+              itemCount: _cabinets.length,
               separatorBuilder: (context, index) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
-                final item = _hardscapes[index];
-                final isSelected = _selectedHardscape == item.name;
+                final item = _cabinets[index];
+                final isSelected = _selectedCabinet == item.name;
                 return _buildGenericCard(item, isSelected, (name) {
                   setState(() {
-                    _selectedHardscape = name;
+                    _selectedCabinet = name;
                     _updatePrompt();
                   });
                 });
@@ -613,20 +605,20 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         _buildSection(
           icon: Icons.water_drop_rounded,
           title: "Water System",
-          subtitle: _selectedWaterFeature,
+          subtitle: _selectedAppliance,
           child: SizedBox(
             height: 100,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              itemCount: _waterFeatures.length,
+              itemCount: _appliances.length,
               separatorBuilder: (context, index) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
-                final item = _waterFeatures[index];
-                final isSelected = _selectedWaterFeature == item.name;
+                final item = _appliances[index];
+                final isSelected = _selectedAppliance == item.name;
                 return _buildGenericCard(item, isSelected, (name) {
                   setState(() {
-                    _selectedWaterFeature = name;
+                    _selectedAppliance = name;
                     _updatePrompt();
                   });
                 });
@@ -643,20 +635,20 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         _buildSection(
           icon: Icons.eco_rounded,
           title: "Planting Scheme",
-          subtitle: _selectedPlanting,
+          subtitle: _selectedFlooring,
           child: SizedBox(
             height: 100,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              itemCount: _plantings.length,
+              itemCount: _floorings.length,
               separatorBuilder: (context, index) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
-                final item = _plantings[index];
-                final isSelected = _selectedPlanting == item.name;
+                final item = _floorings[index];
+                final isSelected = _selectedFlooring == item.name;
                 return _buildGenericCard(item, isSelected, (name) {
                   setState(() {
-                    _selectedPlanting = name;
+                    _selectedFlooring = name;
                     _updatePrompt();
                   });
                 });
@@ -668,17 +660,17 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         _buildSection(
           icon: Icons.deck_rounded,
           title: "Furniture",
-          subtitle: _selectedFurniture,
+          subtitle: _selectedBacksplash,
           child: SizedBox(
             height: 108,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              itemCount: _furnitures.length,
+              itemCount: _backsplashes.length,
               separatorBuilder: (context, index) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
-                final item = _furnitures[index];
-                final isSelected = _selectedFurniture == item.name;
+                final item = _backsplashes[index];
+                final isSelected = _selectedBacksplash == item.name;
                 return _buildShapeCard(item, isSelected);
               },
             ),
@@ -876,7 +868,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        "$_selectedWaterFeature • $_selectedHardscape",
+                        "$_selectedAppliance • $_selectedCabinet",
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
                           fontWeight: FontWeight.w600,
@@ -929,25 +921,25 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         _SummaryItem(
           icon: Icons.layers_rounded,
           label: "Hardscape material",
-          value: _selectedHardscape,
+          value: _selectedCabinet,
           color: const Color(0xFF6366F1),
         ),
         _SummaryItem(
           icon: Icons.water_drop_rounded,
           label: "Water feature",
-          value: _selectedWaterFeature,
+          value: _selectedAppliance,
           color: const Color(0xFF8B5CF6),
         ),
         _SummaryItem(
           icon: Icons.eco_rounded,
           label: "Planting scheme",
-          value: _selectedPlanting,
+          value: _selectedFlooring,
           color: const Color(0xFFD946EF),
         ),
         _SummaryItem(
           icon: Icons.deck_rounded,
-          label: "Garden furniture",
-          value: _selectedFurniture,
+          label: "Laundry furniture",
+          value: _selectedBacksplash,
           color: const Color(0xFFEC4899),
         ),
         _SummaryItem(
@@ -991,7 +983,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      "Garden Upgrades",
+                      "Laundry Upgrades",
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -1100,13 +1092,13 @@ class _Stage3CustomizationState extends State<Stage3Customization>
 
         // Generate Button
         BloomAnimatedButton(
-          text: "Generate Garden AI",
+          text: "Generate Laundry AI",
           icon: Icons.auto_awesome_rounded,
           onTap: () {
             HapticFeedback.heavyImpact();
             widget.onGenerate(
               _selectedWater,
-              _selectedHardscape,
+              _selectedCabinet,
               _selectedLighting,
               _naturalLight,
               _promptController.text,
@@ -1239,11 +1231,11 @@ class _Stage3CustomizationState extends State<Stage3Customization>
       onTap: () {
         HapticFeedback.lightImpact();
         setState(() {
-          _selectedFurniture = mirror.name;
+          _selectedBacksplash = mirror.name;
           _updatePrompt();
         });
       },
-      child: BotanicalGlassContainer(
+      child: LaundryGlassContainer(
         width: 150,
         isSelected: isSelected,
         padding: const EdgeInsets.all(12),
@@ -1288,7 +1280,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         HapticFeedback.lightImpact();
         onSelect(item.name);
       },
-      child: BotanicalGlassContainer(
+      child: LaundryGlassContainer(
         width: 110,
         isSelected: isSelected,
         padding: const EdgeInsets.all(12),
@@ -1717,19 +1709,19 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   }
 
   Color _getTileColor() {
-    return _hardscapes
+    return _cabinets
         .firstWhere(
-          (h) => h.name == _selectedHardscape,
-          orElse: () => _hardscapes.first,
+          (h) => h.name == _selectedCabinet,
+          orElse: () => _cabinets.first,
         )
         .color;
   }
 
   IconData _getShapeIcon() {
-    return _furnitures
+    return _backsplashes
         .firstWhere(
-          (f) => f.name == _selectedFurniture,
-          orElse: () => _furnitures.first,
+          (f) => f.name == _selectedBacksplash,
+          orElse: () => _backsplashes.first,
         )
         .icon;
   }
@@ -1801,7 +1793,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              "$_selectedWaterFeature Garden",
+                              "$_selectedAppliance Laundry",
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 18,
@@ -1810,7 +1802,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              "$_selectedHardscape • $_selectedLighting",
+                              "$_selectedCabinet • $_selectedLighting",
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.4),
                                 fontSize: 13,
