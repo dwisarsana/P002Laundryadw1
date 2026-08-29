@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/mock/mock_garden_styles.dart';
-import 'package:garden_ai/widgets/nature_glass_container.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/mock/mock_laundry_styles.dart';
+import 'package:laundry_ai/widgets/glass_container.dart';
 
 class Stage2Structure extends StatefulWidget {
-  final Function(GardenStyle) onSelect;
+  final Function(LaundryStyle) onSelect;
   const Stage2Structure({super.key, required this.onSelect});
 
   @override
@@ -17,10 +17,10 @@ class _Stage2StructureState extends State<Stage2Structure> {
   late PageController _pageController;
   double _currentPageValue = 0;
 
-  final List<GardenFeature> _gardenFeatures = [
-    const GardenFeature(Icons.nature_rounded, "Natural Balance"),
-    const GardenFeature(Icons.auto_awesome_rounded, "AI Optimized"),
-    const GardenFeature(Icons.grid_view_rounded, "Spatial Fit"),
+  final List<LaundryFeature> _laundryFeatures = [
+    const LaundryFeature(Icons.nature_rounded, "Natural Balance"),
+    const LaundryFeature(Icons.auto_awesome_rounded, "AI Optimized"),
+    const LaundryFeature(Icons.grid_view_rounded, "Spatial Fit"),
   ];
 
   @override
@@ -68,7 +68,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
                   ).animate().fadeIn(duration: 800.ms).moveX(begin: -20, end: 0, curve: Curves.easeOutBack),
                   const SizedBox(height: 12),
                   Text(
-                    "Select the geometric DNA of your garden.",
+                    "Select the geometric DNA of your laundry.",
                     style: TextStyle(
                       color: Colors.white60,
                       fontSize: 14,
@@ -86,9 +86,9 @@ class _Stage2StructureState extends State<Stage2Structure> {
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: mockGardenStyles.length,
+                itemCount: mockLaundryStyles.length,
                 itemBuilder: (context, index) {
-                  final style = mockGardenStyles[index];
+                  final style = mockLaundryStyles[index];
                   final difference = index - _currentPageValue;
                   final scale = 1.0 - (difference.abs() * 0.1).clamp(0.0, 0.1);
                   final opacity = 1.0 - (difference.abs() * 0.5).clamp(0.0, 0.6);
@@ -104,7 +104,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
                             HapticFeedback.mediumImpact();
                             widget.onSelect(style);
                           },
-                          child: _buildGardenCard(style, index),
+                          child: _buildLaundryCard(style, index),
                         ),
                       ),
                     ),
@@ -119,7 +119,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
                 padding: const EdgeInsets.only(bottom: 40),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: List.generate(mockGardenStyles.length, (index) {
+                  children: List.generate(mockLaundryStyles.length, (index) {
                     final isCurrent = (index - _currentPageValue).abs() < 0.5;
                     return AnimatedContainer(
                       duration: 300.ms,
@@ -142,7 +142,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
   }
 
   Widget _buildStyleBackdrop() {
-    final currentStyle = mockGardenStyles[_currentPageValue.round().clamp(0, mockGardenStyles.length - 1)];
+    final currentStyle = mockLaundryStyles[_currentPageValue.round().clamp(0, mockLaundryStyles.length - 1)];
     return Positioned.fill(
       child: AnimatedSwitcher(
         duration: 800.ms,
@@ -169,7 +169,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
     );
   }
 
-  Widget _buildGardenCard(GardenStyle style, int index) {
+  Widget _buildLaundryCard(LaundryStyle style, int index) {
     final cardColors = [
       const Color(0xFF0EA5E9),
       const Color(0xFF8B5CF6),
@@ -179,7 +179,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
     ];
     final color = cardColors[index % cardColors.length];
 
-    return BotanicalGlassContainer(
+    return LaundryGlassContainer(
       padding: EdgeInsets.zero,
       borderRadius: BorderRadius.circular(32),
       child: Column(
@@ -269,7 +269,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
                   ),
                   const Spacer(),
                   Row(
-                    children: _gardenFeatures.asMap().entries.map((entry) {
+                    children: _laundryFeatures.asMap().entries.map((entry) {
                       return Padding(
                         padding: const EdgeInsets.only(right: 12),
                         child: Icon(
@@ -322,8 +322,8 @@ class _Stage2StructureState extends State<Stage2Structure> {
   }
 }
 
-class GardenFeature {
+class LaundryFeature {
   final IconData icon;
   final String label;
-  const GardenFeature(this.icon, this.label);
+  const LaundryFeature(this.icon, this.label);
 }

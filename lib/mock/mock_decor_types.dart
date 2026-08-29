@@ -12,34 +12,34 @@ class DecorType {
   });
 }
 
-// Legacy alias
+// Legacy alias maintained for compatibility
 typedef WaterType = DecorType;
 
 const List<DecorType> mockDecorTypes = [
   DecorType(
-    id: 'chlorophyll_lush',
-    name: 'Evergreen Lush',
-    baseColor: Color(0xFF064E3B), // Deep Forest Green
+    id: 'crisp_white',
+    name: 'Crisp White',
+    baseColor: Color(0xFFF8F9FA), // Clean White
   ),
   DecorType(
-    id: 'floral_bloom',
-    name: 'Spring Bloom',
-    baseColor: Color(0xFFF472B6), // Pink Petal
+    id: 'ocean_breeze',
+    name: 'Ocean Breeze',
+    baseColor: Color(0xFF00B4D8), // Fresh Aqua
   ),
   DecorType(
-    id: 'autumn_pulse',
-    name: 'Autumn Ember',
-    baseColor: Color(0xFFD97706), // Burnt Orange
+    id: 'slate_grey',
+    name: 'Slate Grey',
+    baseColor: Color(0xFF6C757D), // Soft Gray
   ),
   DecorType(
-    id: 'lavender_mist',
-    name: 'Lavender Mist',
-    baseColor: Color(0xFF8B5CF6), // Royal Purple
+    id: 'warm_wood',
+    name: 'Warm Oak',
+    baseColor: Color(0xFFD4A373), // Warm Wood tone
   ),
   DecorType(
-    id: 'golden_sunlight',
-    name: 'Golden Sunlight',
-    baseColor: Color(0xFFFBBF24), // Morning Amber
+    id: 'matte_black',
+    name: 'Matte Black',
+    baseColor: Color(0xFF212529), // Deep Charcoal
   ),
 ];
 

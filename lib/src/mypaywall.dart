@@ -1,10 +1,10 @@
 // lib/src/mypaywall.dart
-// Garden AI — Premium Paywall Screen
+// Laundry AI — Premium Paywall Screen
 
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'credits_vault.dart';
@@ -16,15 +16,15 @@ import 'constant.dart'
         kPrivacyPolicyUrl,
         kTermsOfUseUrl;
 
-class GardenAIPaywall extends StatefulWidget {
+class LaundryAIPaywall extends StatefulWidget {
   final bool forceLoading;
-  const GardenAIPaywall({super.key, this.forceLoading = false});
+  const LaundryAIPaywall({super.key, this.forceLoading = false});
 
   @override
-  State<GardenAIPaywall> createState() => _GardenAIPaywallState();
+  State<LaundryAIPaywall> createState() => _LaundryAIPaywallState();
 }
 
-class _GardenAIPaywallState extends State<GardenAIPaywall>
+class _LaundryAIPaywallState extends State<LaundryAIPaywall>
     with SingleTickerProviderStateMixin {
   Offerings? _offerings;
   StoreProduct? _token5;
@@ -123,7 +123,7 @@ class _GardenAIPaywallState extends State<GardenAIPaywall>
       if (isPro) {
         if (Navigator.canPop(context)) Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Welcome to Garden AI Premium!')),
+          const SnackBar(content: Text('Welcome to Laundry AI Premium!')),
         );
       }
     } catch (e) {
@@ -329,7 +329,7 @@ class _GardenAIPaywallState extends State<GardenAIPaywall>
           ),
           const SizedBox(height: 24),
           const Text(
-            'Garden AI Premium',
+            'Laundry AI Premium',
             style: TextStyle(
               color: AppColors.textMain,
               fontSize: 26,
@@ -339,7 +339,7 @@ class _GardenAIPaywallState extends State<GardenAIPaywall>
           ),
           const SizedBox(height: 8),
           Text(
-            'Transform your garden with unlimited AI power and exclusive interior designs.',
+            'Transform your laundry with unlimited AI power and exclusive interior designs.',
             style: TextStyle(
               color: AppColors.textMain.withValues(alpha: 0.6),
               fontSize: 15,
@@ -349,7 +349,7 @@ class _GardenAIPaywallState extends State<GardenAIPaywall>
           const SizedBox(height: 40),
 
           _sectionTitle('Premium Features'),
-          _feature(CupertinoIcons.infinite, 'Unlimited garden designs'),
+          _feature(CupertinoIcons.infinite, 'Unlimited laundry designs'),
           _feature(
             CupertinoIcons.paintbrush,
             'Access all 50+ Premium interior styles',

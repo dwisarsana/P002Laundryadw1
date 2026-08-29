@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/core/storage/storage_service.dart';
-import 'package:garden_ai/core/utils/responsive.dart';
-import 'package:garden_ai/features/result/result_screen.dart';
-import 'package:garden_ai/widgets/nature_glass_container.dart';
-import 'package:garden_ai/widgets/atmospheric_background.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/storage/storage_service.dart';
+import 'package:laundry_ai/core/utils/responsive.dart';
+import 'package:laundry_ai/features/result/result_screen.dart';
+import 'package:laundry_ai/widgets/glass_container.dart';
+import 'package:laundry_ai/widgets/atmospheric_background.dart';
 import 'dart:ui';
 import 'dart:io';
 
@@ -122,7 +122,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       background: Container(alignment: Alignment.centerRight, padding: const EdgeInsets.only(right: 24), decoration: BoxDecoration(color: Colors.redAccent.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(36)), child: const Icon(Icons.delete_outline_rounded, color: Colors.redAccent)),
       child: GestureDetector(
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ResultScreen(isFromHistory: true, prompt: item['prompt'] ?? '', resultUrl: item['imageUrl'] ?? '', originalImage: item['originalImagePath'] != null ? File(item['originalImagePath']) : null))),
-        child: BotanicalGlassContainer(
+        child: LaundryGlassContainer(
           padding: EdgeInsets.zero,
           useOrganicShape: true,
           child: Row(
@@ -139,7 +139,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(item['garden_style'] ?? 'STUDIO BOLD', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15, letterSpacing: -0.2), maxLines: 1),
+                      Text(item['laundry_style'] ?? 'STUDIO BOLD', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15, letterSpacing: -0.2), maxLines: 1),
                       const SizedBox(height: 4),
                       Text(item['timestamp']?.toString().split('T')[0] ?? 'RECENT', style: TextStyle(color: Colors.white24, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1)),
                     ],
@@ -164,7 +164,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget _buildGlassIconButton(IconData icon, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
-      child: BotanicalGlassContainer(
+      child: LaundryGlassContainer(
         padding: EdgeInsets.zero,
         width: 50, height: 50, borderRadius: BorderRadius.circular(25),
         child: Center(child: Icon(icon, size: 20, color: Colors.white)),

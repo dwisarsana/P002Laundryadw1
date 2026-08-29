@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/core/utils/responsive.dart';
-import 'package:garden_ai/features/production/production_flow.dart';
-import 'package:garden_ai/features/history/history_screen.dart';
-import 'package:garden_ai/features/settings/settings_screen.dart';
-import 'package:garden_ai/mock/mock_garden_styles.dart';
-import 'package:garden_ai/widgets/nature_glass_container.dart';
-import 'package:garden_ai/widgets/atmospheric_background.dart';
-import 'package:garden_ai/widgets/infinity_comparison_slider.dart';
-import 'package:garden_ai/widgets/micro_interactions.dart';
-import 'package:garden_ai/src/constant.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/utils/responsive.dart';
+import 'package:laundry_ai/features/production/production_flow.dart';
+import 'package:laundry_ai/features/history/history_screen.dart';
+import 'package:laundry_ai/features/settings/settings_screen.dart';
+import 'package:laundry_ai/mock/mock_laundry_styles.dart';
+import 'package:laundry_ai/widgets/glass_container.dart';
+import 'package:laundry_ai/widgets/atmospheric_background.dart';
+import 'package:laundry_ai/widgets/infinity_comparison_slider.dart';
+import 'package:laundry_ai/widgets/micro_interactions.dart';
+import 'package:laundry_ai/src/constant.dart';
 import 'dart:ui';
 
 class HomeScreen extends StatefulWidget {
@@ -280,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen>
       width: railWidth,
       height: double.infinity,
       padding: const EdgeInsets.fromLTRB(12, 40, 0, 40),
-      child: BotanicalGlassContainer(
+      child: LaundryGlassContainer(
         padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 8),
         borderRadius: BorderRadius.circular(36),
         child: Column(
@@ -408,7 +408,7 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   Widget _buildCreditBadge() {
-    return BotanicalGlassContainer(
+    return LaundryGlassContainer(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
       borderRadius: BorderRadius.circular(20),
       glowColor: AppColors.gold,
@@ -483,11 +483,11 @@ class _HomeScreenState extends State<HomeScreen>
                   InfinityComparisonSlider(
                     height: heroH,
                     beforeImage: Image.asset(
-                      'assets/images/Garden_Before.jpeg',
+                      'assets/images/Laundry_Before.jpeg',
                       fit: BoxFit.cover,
                     ),
                     afterImage: Image.asset(
-                      'assets/images/Garden_After.jpeg',
+                      'assets/images/Laundry_After.jpeg',
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -626,15 +626,15 @@ class _HomeScreenState extends State<HomeScreen>
             padding: EdgeInsets.symmetric(
               horizontal: Responsive.horizontalPadding(context) - 8,
             ),
-            itemCount: mockGardenStyles.length,
+            itemCount: mockLaundryStyles.length,
             itemBuilder: (context, index) {
-              final style = mockGardenStyles[index];
+              final style = mockLaundryStyles[index];
               return Container(
                 width: cardW,
                 margin: EdgeInsets.only(right: isTablet ? 24 : 16),
                 child: SparkBurst(
                   sparkColor: AppColors.primary,
-                  child: BotanicalGlassContainer(
+                  child: LaundryGlassContainer(
                     useOrganicShape: true,
                     padding: EdgeInsets.zero,
                     child: Column(
@@ -653,7 +653,7 @@ class _HomeScreenState extends State<HomeScreen>
                                   errorBuilder: (context, error, stack) => Container(
                                     color: AppColors.surface,
                                     child: const Center(
-                                      child: Icon(Icons.park_rounded,
+                                      child: Icon(Icons.local_laundry_service_rounded,
                                           color: Colors.white10, size: 40),
                                     ),
                                   ),
@@ -864,7 +864,7 @@ class _HomeScreenState extends State<HomeScreen>
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Arch image clipper — gives style cards their distinctive garden arch shape
+// Arch image clipper — gives style cards their distinctive laundry arch shape
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _ArchImageClipper extends CustomClipper<Path> {

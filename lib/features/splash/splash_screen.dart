@@ -1,11 +1,11 @@
-// Garden AI — Splash Screen
+// Laundry AI — Splash Screen
 
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../home/home_screen.dart';
 import '../../src/constant.dart' show initRevenueCat, isDeveloperModeEnabled;
@@ -19,7 +19,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
-  String _loadingText = 'Starting Garden AI...';
+  String _loadingText = 'Starting Laundry AI...';
   int _loadingStep = 0;
 
   late final AnimationController _logoScale;
@@ -290,7 +290,7 @@ class _SplashScreenState extends State<SplashScreen>
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            'GARDEN',
+                            'LAUNDRY',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 30,

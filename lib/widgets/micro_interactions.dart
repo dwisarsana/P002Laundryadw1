@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MagicPressWrapper

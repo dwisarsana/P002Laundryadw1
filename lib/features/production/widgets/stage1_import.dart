@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:image_picker/image_picker.dart';
 
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/widgets/bloom_animated_button.dart';
-import 'package:garden_ai/widgets/nature_glass_container.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/widgets/bloom_animated_button.dart';
+import 'package:laundry_ai/widgets/glass_container.dart';
 
 class Stage1Import extends StatefulWidget {
   final VoidCallback onNext;
@@ -337,7 +337,7 @@ class _Stage1ImportState extends State<Stage1Import>
   Widget _buildCompletionState() {
     return Column(
       children: [
-        BotanicalGlassContainer(
+        LaundryGlassContainer(
           padding: const EdgeInsets.all(20),
           child: Row(
             children: [
@@ -403,7 +403,7 @@ class _SourceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: BotanicalGlassContainer(
+      child: LaundryGlassContainer(
         padding: const EdgeInsets.all(20),
         child: Row(
           children: [

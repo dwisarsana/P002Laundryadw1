@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:garden_ai/core/storage/storage_service.dart';
-import 'package:garden_ai/core/theme/app_theme.dart';
-import 'package:garden_ai/features/splash/splash_screen.dart';
-import 'package:garden_ai/src/constant.dart';
+import 'package:laundry_ai/core/storage/storage_service.dart';
+import 'package:laundry_ai/core/theme/app_theme.dart';
+import 'package:laundry_ai/features/splash/splash_screen.dart';
+import 'package:laundry_ai/src/constant.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,17 +26,17 @@ void main() async {
     ),
   );
 
-  runApp(const GardenAIApp());
+  runApp(const LaundryAIApp());
 }
 
-class GardenAIApp extends StatefulWidget {
-  const GardenAIApp({super.key});
+class LaundryAIApp extends StatefulWidget {
+  const LaundryAIApp({super.key});
 
   @override
-  State<GardenAIApp> createState() => _GardenAIAppState();
+  State<LaundryAIApp> createState() => _LaundryAIAppState();
 }
 
-class _GardenAIAppState extends State<GardenAIApp> {
+class _LaundryAIAppState extends State<LaundryAIApp> {
   ThemeMode _themeMode = ThemeMode.light;
 
   @override
@@ -55,11 +55,11 @@ class _GardenAIAppState extends State<GardenAIApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Garden AI',
+      title: 'Laundry AI',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme, // Use Dark as primary
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.dark, // Enforce Dark
+      theme: AppTheme.lightTheme, // Use Light as primary
+      darkTheme: AppTheme.lightTheme,
+      themeMode: ThemeMode.light, // Enforce Light
       home: const SplashScreen(),
     );
   }

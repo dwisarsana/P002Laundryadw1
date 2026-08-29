@@ -3,7 +3,7 @@
 final List<Map<String, dynamic>> mockHistoryItems = [
   {
     'id': 'hist_001',
-    'garden_style': 'Modern Spa',
+    'laundry_style': 'Modern Spa',
     'decor_type': 'Warm Neutral',
     'lighting_mode': 'Golden Hour',
     'timestamp': DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
@@ -11,7 +11,7 @@ final List<Map<String, dynamic>> mockHistoryItems = [
   },
   {
     'id': 'hist_002',
-    'garden_style': 'Japanese Onsen',
+    'laundry_style': 'Japanese Onsen',
     'decor_type': 'Cool Serenity',
     'lighting_mode': 'Morning Light',
     'timestamp': DateTime.now().subtract(const Duration(days: 3)).toIso8601String(),
@@ -19,7 +19,7 @@ final List<Map<String, dynamic>> mockHistoryItems = [
   },
   {
     'id': 'hist_003',
-    'garden_style': 'Marble Luxury',
+    'laundry_style': 'Marble Luxury',
     'decor_type': 'Jewel Tones',
     'lighting_mode': 'Ambient Evening',
     'timestamp': DateTime.now().subtract(const Duration(days: 7)).toIso8601String(),

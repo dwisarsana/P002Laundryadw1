@@ -3,20 +3,20 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/core/storage/storage_service.dart';
-import 'package:garden_ai/features/result/result_screen.dart';
-import 'package:garden_ai/mock/mock_garden_styles.dart';
-import 'package:garden_ai/mock/mock_decor_types.dart';
-import 'package:garden_ai/src/constant.dart';
-import 'package:garden_ai/widgets/atmospheric_background.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/core/storage/storage_service.dart';
+import 'package:laundry_ai/features/result/result_screen.dart';
+import 'package:laundry_ai/mock/mock_laundry_styles.dart';
+import 'package:laundry_ai/mock/mock_decor_types.dart';
+import 'package:laundry_ai/src/constant.dart';
+import 'package:laundry_ai/widgets/atmospheric_background.dart';
 
 // Import Stages
 import 'widgets/stage1_import.dart';
 import 'widgets/stage2_structure.dart';
 import 'widgets/stage3_customization.dart';
 import 'widgets/stage4_transformation.dart';
-import 'package:garden_ai/core/storage/file_persistence_service.dart';
+import 'package:laundry_ai/core/storage/file_persistence_service.dart';
 
 class ProductionFlow extends StatefulWidget {
   const ProductionFlow({super.key});
@@ -29,7 +29,7 @@ class _ProductionFlowState extends State<ProductionFlow> with TickerProviderStat
   int _currentStage = 0;
 
   // Selection State
-  GardenStyle? _selectedStyle;
+  LaundryStyle? _selectedStyle;
   String _generatedPrompt = '';
   File? _originalImage;
 
@@ -283,7 +283,7 @@ class _ProductionFlowState extends State<ProductionFlow> with TickerProviderStat
           key: const ValueKey(1),
           onSelect: (style) {
             setState(() => _selectedStyle = style);
-            StorageService().setString(StorageService.keySelectedGardenStyle, style.id);
+            StorageService().setString(StorageService.keySelectedLaundryStyle, style.id);
             _nextStage();
           },
         );

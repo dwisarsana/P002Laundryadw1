@@ -3,9 +3,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:garden_ai/core/constants/app_colors.dart';
-import 'package:garden_ai/widgets/nature_glass_container.dart';
-import 'package:garden_ai/widgets/atmospheric_background.dart';
+import 'package:laundry_ai/core/constants/app_colors.dart';
+import 'package:laundry_ai/widgets/glass_container.dart';
+import 'package:laundry_ai/widgets/atmospheric_background.dart';
 import '../home/home_screen.dart';
 import '../../src/constant.dart' show openPaywallFromUserAction;
 import 'dart:ui';
@@ -24,11 +24,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> with TickerProvider
   bool _isFinalizing = false;
 
   final List<_Question> _questions = [
-    _Question(keyName: 'q_type', title: 'Where\'s your garden?', sub: 'We\'ll tailor AI designs to fit your specific space.', icon: Icons.home_work_rounded, options: [
+    _Question(keyName: 'q_type', title: 'Where\'s your laundry?', sub: 'We\'ll tailor AI designs to fit your specific space.', icon: Icons.home_work_rounded, options: [
       _Option('Backyard Oasis', Icons.deck_rounded),
       _Option('Front Yard', Icons.bungalow_rounded),
       _Option('Terrace / Patio', Icons.window_rounded),
-      _Option('Balcony Garden', Icons.balcony_rounded),
+      _Option('Balcony Laundry', Icons.balcony_rounded),
       _Option('Rooftop Lounge', Icons.nightlight_round),
     ]),
     _Question(keyName: 'q_goal', title: 'Design Goal?', sub: 'How would you like to transform your outdoor space?', icon: Icons.lightbulb_outline_rounded, options: [
@@ -43,7 +43,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with TickerProvider
       _Option('Desert Modern', Icons.wb_sunny_rounded),
       _Option('Mediterranean', Icons.waves_rounded),
       _Option('Sustainable Native', Icons.eco_rounded),
-      _Option('Industrial Garden', Icons.factory_rounded),
+      _Option('Industrial Laundry', Icons.factory_rounded),
     ]),
     _Question(keyName: 'q_budget', title: 'Estimated budget?', sub: 'We\'ll suggest designs within your range.', icon: Icons.account_balance_wallet_rounded, options: [
       _Option('Under \$2k', Icons.savings_rounded),
@@ -71,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with TickerProvider
       _Option('Social Gatherings', Icons.groups_rounded),
       _Option('Family Play Area', Icons.child_care_rounded),
       _Option('Cooking & Dining', Icons.restaurant_rounded),
-      _Option('Gardening Hobby', Icons.grass_rounded),
+      _Option('Laundrying Hobby', Icons.grass_rounded),
     ]),
   ];
 
@@ -159,7 +159,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with TickerProvider
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text("GARDEN AI", style: Theme.of(context).textTheme.labelLarge?.copyWith(letterSpacing: 4)),
+          Text("LAUNDRY AI", style: Theme.of(context).textTheme.labelLarge?.copyWith(letterSpacing: 4)),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white10)),
@@ -177,7 +177,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with TickerProvider
         padding: const EdgeInsets.all(24),
         child: GestureDetector(
           onTap: canContinue ? _next : null,
-          child: BotanicalGlassContainer(
+          child: LaundryGlassContainer(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: Center(child: Text(_page == 0 ? "START JOURNEY" : "CONTINUE", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 2))),
           ),
@@ -215,10 +215,10 @@ class _IntroPage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          BotanicalGlassContainer(
+          LaundryGlassContainer(
             padding: EdgeInsets.zero,
             useOrganicShape: true,
-            child: Image.asset('assets/images/Garden_Modifiers.jpeg', fit: BoxFit.cover, height: 200, width: 200),
+            child: Image.asset('assets/images/Laundry_Modifiers.jpeg', fit: BoxFit.cover, height: 200, width: 200),
           ).animate().scale(duration: 800.ms, curve: Curves.easeOutBack),
           const SizedBox(height: 48),
           Text("CULTIVATE\nVISION", style: Theme.of(context).textTheme.displayLarge, textAlign: TextAlign.center).animate().fadeIn(delay: 300.ms).moveY(begin: 20, end: 0),
@@ -244,7 +244,7 @@ class _NamePage extends StatelessWidget {
           const SizedBox(height: 12),
           Text("Your studio profile is being initialized.", style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 40),
-          BotanicalGlassContainer(
+          LaundryGlassContainer(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
             child: TextField(
               controller: controller,
@@ -285,7 +285,7 @@ class _QuestionPage extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 12),
               child: GestureDetector(
                 onTap: () => onSelect(i),
-                child: BotanicalGlassContainer(
+                child: LaundryGlassContainer(
                   isSelected: selection == i,
                   padding: const EdgeInsets.all(20),
                   child: Row(
